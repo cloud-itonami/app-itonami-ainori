@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ainori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ainoriridesocial.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ainori")
+  (:iri-base "https://itonami.cloud/ns/ainori-ride-social#")
+
+  (class :ainori-ride-social/RideRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:ainori-ride-social/DomainGovernedArtifact])
+    (:primary-key :ainori-ride-social/requestId)
+    (:required [:ainori-ride-social/requestId :ainori-ride-social/originLat :ainori-ride-social/originLng :ainori-ride-social/destinationLat :ainori-ride-social/destinationLng :ainori-ride-social/requestedAt :ainori-ride-social/status :ainori-ride-social/postId])
+    (:invariant "A ride request must transition through pending before reaching matched; completed and cancelled are terminal states.")
+    (:meaning "State machine governing the lifecycle of a ride request from pending through matched to completed or cancelled."))
+
+  (class :ainori-ride-social/PooledRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:ainori-ride-social/DomainGovernedArtifact])
+    (:primary-key :ainori-ride-social/routeId)
+    (:required [:ainori-ride-social/routeId :ainori-ride-social/totalDistanceKm :ainori-ride-social/passengerCapacity :ainori-ride-social/isActive :ainori-ride-social/estimatedDurationMin :ainori-ride-social/requestId :ainori-ride-social/sessionId])
+    (:invariant "A social post cannot be published without first passing through the approved state.")
+    (:meaning "State machine managing the social post lifecycle from draft through review to published or archived."))
+
+  (class :ainori-ride-social/DispatchAgent
+    (:extends [:kotoba/Resource])
+    (:implements [:ainori-ride-social/DomainGovernedArtifact])
+    (:primary-key :ainori-ride-social/agentId)
+    (:required [:ainori-ride-social/agentId :ainori-ride-social/agentName :ainori-ride-social/capacity :ainori-ride-social/lastActiveAt :ainori-ride-social/isOnline :ainori-ride-social/regionCode :ainori-ride-social/routeId :ainori-ride-social/sessionId])
+    (:invariant "The number of assigned requests on a pooled route must never exceed its passengerCapacity.")
+    (:meaning "Enforces capacity constraints on pooled routes to prevent overbooking."))
+
+  (class :ainori-ride-social/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:ainori-ride-social/DomainGovernedArtifact])
+    (:primary-key :ainori-ride-social/postId)
+    (:required [:ainori-ride-social/postId :ainori-ride-social/content :ainori-ride-social/state :ainori-ride-social/publishedAt :ainori-ride-social/likeCount])
+    (:invariant "A dispatch agent's regionCode must match the region of every pooled route it manages.")
+    (:meaning "Ensures a dispatch agent is only assigned to routes within its designated region."))
+
+  (class :ainori-ride-social/RideSession
+    (:extends [:kotoba/Resource])
+    (:implements [:ainori-ride-social/DomainGovernedArtifact])
+    (:primary-key :ainori-ride-social/sessionId)
+    (:required [:ainori-ride-social/sessionId :ainori-ride-social/startedAt :ainori-ride-social/endedAt :ainori-ride-social/fareAmount :ainori-ride-social/isCompleted :ainori-ride-social/distanceTravelledKm])
+    (:invariant "A ride session's endedAt must be null or strictly after its startedAt; isCompleted must be true only when endedAt is set.")
+    (:meaning "Guarantees temporal integrity of ride sessions."))
+
+  (relation :ainori-ride-social/requestAssignedToRoute
+    (:from :ainori-ride-social/RideRequest)
+    (:to :ainori-ride-social/PooledRoute)
+    (:foreign-key :ainori-ride-social/requestId))
+
+  (relation :ainori-ride-social/routeManagedByAgent
+    (:from :ainori-ride-social/PooledRoute)
+    (:to :ainori-ride-social/DispatchAgent)
+    (:foreign-key :ainori-ride-social/routeId))
+
+  (relation :ainori-ride-social/sessionBelongsToRoute
+    (:from :ainori-ride-social/RideSession)
+    (:to :ainori-ride-social/PooledRoute)
+    (:foreign-key :ainori-ride-social/sessionId))
+
+  (relation :ainori-ride-social/postReferencesRide
+    (:from :ainori-ride-social/SocialPost)
+    (:to :ainori-ride-social/RideRequest)
+    (:foreign-key :ainori-ride-social/postId))
+
+  (relation :ainori-ride-social/sessionDispatchedByAgent
+    (:from :ainori-ride-social/RideSession)
+    (:to :ainori-ride-social/DispatchAgent)
+    (:foreign-key :ainori-ride-social/sessionId))
+
+  (action :ainori-ride-social/create-ride-request
+    (:target :ainori-ride-social/RideRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ride request with origin and destination coordinates, setting initial status to pending."))
+
+  (action :ainori-ride-social/form-pooled-route
+    (:target :ainori-ride-social/PooledRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity."))
+
+  (action :ainori-ride-social/dispatch-agent
+    (:target :ainori-ride-social/DispatchAgent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a dispatch agent to manage a set of pooled routes within a geographic region."))
+
+  (action :ainori-ride-social/publish-social-post
+    (:target :ainori-ride-social/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a social post from approved state to published, recording the publication timestamp."))
+
+  (action :ainori-ride-social/complete-ride-session
+    (:target :ainori-ride-social/RideSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a ride session as completed, recording the end timestamp, fare, and distance travelled."))
+
+)

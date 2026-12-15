@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ainori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAinori",
+  "ontologySha256": "f56cc0e60264f03833e18ab7ff70e07de5e1fa7c71b80b99fd6339cd9227b94d",
+  "ontologyMetadataSha256": "4429e3d7be529883bc0cd9a5a5f5dc93bbeb31946a0dc2c098d5f546c5eb7a03",
+  "sdkTreeSha256": "51aa0001666cd42b4f72a193f311582c55f29f9a801d2fb306a842065458d8c2",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8de20001f00a97db05d3b2f05a4e1d9bb1c3f24b90214e80412e47d662478aea"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0913a4b4148968b916cb49a05e1a67dad7e7eb205025098e935aeca6657699e8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dd056ed3e37a794fc3671d5106fb156020a3ccbaa2e68dbe389c803c3cd6bb48"
+    },
+    {
+      "path": "sdk/ontology/actions/completeRideSession.ts",
+      "sha256": "6371e9be254fb74425846012d22b33ce488de2297e338755dafa7e2307575102"
+    },
+    {
+      "path": "sdk/ontology/actions/createRideRequest.ts",
+      "sha256": "f7854886bc9402283f1603fa266e19f64ed41fdd601ad52b646a77604fe5cc5c"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchAgent.ts",
+      "sha256": "2716635e2028a92f3bbcd8fd6e539fc4ddedb61869756d58d188ce4d2e564d8c"
+    },
+    {
+      "path": "sdk/ontology/actions/formPooledRoute.ts",
+      "sha256": "554702bab2b50073de0333a9a441e8d2fdd688a93504e58cb309746ec69c6be8"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "117e4961aaf9d6a5bca1a00970ca1ec10e0524ebccec89513d97c62ecd38e2c1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8461d95dcff40fa137d4c0b41f3246fade6d30507a7088c8fd1ac1760ac9f851"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "23f6c3320f0ac9400edab0ee74ce2797bb99fd56541615d72145c8fcffc39851"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchAgent.ts",
+      "sha256": "9a56eaa4a0a35c4f7190a78a4a1073726ac6a28df90d6249d39b6b180f665db6"
+    },
+    {
+      "path": "sdk/ontology/objects/PooledRoute.ts",
+      "sha256": "e08f4c6c34125e2fcbf17574092e0c26e6b011eea0b6ef8bf4bccbd021248040"
+    },
+    {
+      "path": "sdk/ontology/objects/RideRequest.ts",
+      "sha256": "f98e13c9a0fd4d956abd7adffb385f8888e735f323c9441e0081662c25a4506f"
+    },
+    {
+      "path": "sdk/ontology/objects/RideSession.ts",
+      "sha256": "1efb589329b0dac33f4548fd384f3d92ffb4734d66b3ae82fbbacd3bf1baea46"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "9094e019571a0b396be62c2fc24cc985330dfcb395fdcd8acc17e0c5974586f3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
