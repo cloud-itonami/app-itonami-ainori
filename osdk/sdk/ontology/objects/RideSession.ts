@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PooledRoute } from './PooledRoute.js';
-import type { DispatchAgent } from './DispatchAgent.js';
+import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,33 @@ import type {
 
 export namespace RideSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'distanceTravelledKm'
     | 'egressPermitted'
-    | 'endedAt'
+    | 'entityId'
     | 'executionMode'
     | 'fareAmount'
     | 'governanceStatus'
     | 'isCompleted'
-    | 'sessionId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionEnd'
+    | 'sessionStart'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchedSessions: DispatchAgent.ObjectSet;
-    readonly routeSessions: PooledRoute.ObjectSet;
+    readonly generatedPosts: SocialPost.ObjectSet;
+    readonly sessionRecords: PooledRoute.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +54,15 @@ export namespace RideSession {
     /**
      *   property status: active
      *
-     *   display name: 'DistanceTravelledKm'
-     */
-    readonly distanceTravelledKm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndedAt'
+     *   display name: 'EntityId'
      */
-    readonly endedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +90,27 @@ export namespace RideSession {
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionEnd'
+     */
+    readonly sessionEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionStart'
+     */
+    readonly sessionStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +144,16 @@ export interface RideSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RideSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RideSession.ObjectSet;
     props: RideSession.Props;
     linksType: RideSession.Links;
     strictProps: RideSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'RideSession';
-    description: 'An active ride session linking a passenger to a specific pooled route and dispatch agent.';
+    description: 'An active ride session linking a passenger to a vehicle and route.';
     displayName: 'Ride Session';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface RideSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchedSessions: $ObjectMetadata.Link<DispatchAgent, true>;
-      routeSessions: $ObjectMetadata.Link<PooledRoute, true>;
+      generatedPosts: $ObjectMetadata.Link<SocialPost, true>;
+      sessionRecords: $ObjectMetadata.Link<PooledRoute, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +190,15 @@ export interface RideSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DistanceTravelledKm'
-       */
-      distanceTravelledKm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndedAt'
+       *   display name: 'EntityId'
        */
-      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +226,27 @@ export interface RideSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionEnd'
+       */
+      sessionEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionStart'
+       */
+      sessionStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +262,7 @@ export interface RideSession extends $ObjectTypeDefinition {
     };
     rid: 'ri.RideSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const RideSession = {
   type: 'object',
   apiName: 'RideSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RideSession',

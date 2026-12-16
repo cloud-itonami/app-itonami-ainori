@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace formPooledRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,10 +29,16 @@ export namespace formPooledRoute {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     estimatedDurationMin: {
       displayName: 'EstimatedDurationMin';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     executionMode: {
@@ -34,6 +46,12 @@ export namespace formPooledRoute {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    formationTimestamp: {
+      displayName: 'FormationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -44,31 +62,25 @@ export namespace formPooledRoute {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    passengerCapacity: {
-      displayName: 'PassengerCapacity';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    requestId: {
-      displayName: 'RequestId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    routeId: {
-      displayName: 'RouteId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    routeName: {
+      displayName: 'RouteName';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     totalDistanceKm: {
@@ -92,28 +104,32 @@ export namespace formPooledRoute {
   };
 
   /**
-   * Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity.
+   * Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedDurationMin?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly estimatedDurationMin: ActionParam.PrimitiveType<'integer'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly formationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly passengerCapacity: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routeId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly routeName: ActionParam.PrimitiveType<'string'>;
 
     readonly totalDistanceKm: ActionParam.PrimitiveType<'double'>;
 
@@ -125,7 +141,7 @@ export namespace formPooledRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity.
+     * Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: formPooledRoute.Params,
@@ -140,22 +156,24 @@ export namespace formPooledRoute {
 }
 
 /**
- * Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity.
+ * Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMin]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} estimatedDurationMin
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [formationTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"integer">} passengerCapacity
- * @param {ActionParam.PrimitiveType<"string">} [requestId]
- * @param {ActionParam.PrimitiveType<"string">} routeId
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeName
  * @param {ActionParam.PrimitiveType<"double">} totalDistanceKm
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace formPooledRoute {
 export interface formPooledRoute extends ActionDefinition<formPooledRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'formPooledRoute';
-    description: 'Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity.';
+    description: 'Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration.';
     displayName: 'Form Pooled Route';
     modifiedEntities: {
       PooledRoute: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ainori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,23 +128,24 @@ export const objRideRequest = defineObject({
   apiName: "RideRequest",
   displayName: "Ride Request",
   pluralDisplayName: "Ride Requests",
-  description: "A user-initiated request for a ride, tracked through its lifecycle from creation to fulfilment.",
-  primaryKeyPropertyApiName: "requestId",
-  titlePropertyApiName: "requestId",
+  description: "A passenger-initiated request for a ride, tracking origin, destination, and scheduling parameters.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    requestId: str(),
-    originLat: dbl(),
-    originLng: dbl(),
-    destinationLat: dbl(),
-    destinationLng: dbl(),
-    requestedAt: ts(),
+    entityId: str(),
+    originLocation: str(),
+    destinationLocation: str(),
+    requestedPickupTime: ts(),
+    passengerCount: int(),
     status: str(),
-    postId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -110,22 +155,24 @@ export const objPooledRoute = defineObject({
   apiName: "PooledRoute",
   displayName: "Pooled Route",
   pluralDisplayName: "Pooled Routes",
-  description: "A shared route that aggregates multiple ride requests into a single optimised path.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
+  description: "A route formed by pooling multiple ride requests along a shared path.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    routeId: str(),
+    entityId: str(),
+    routeName: str(),
     totalDistanceKm: dbl(),
-    passengerCapacity: int(),
-    isActive: bool(),
     estimatedDurationMin: int(),
-    requestId: str(),
-    sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    formationTimestamp: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,46 +182,24 @@ export const objDispatchAgent = defineObject({
   apiName: "DispatchAgent",
   displayName: "Dispatch Agent",
   pluralDisplayName: "Dispatch Agents",
-  description: "An autonomous agent responsible for matching ride requests to pooled routes and dispatching vehicles.",
-  primaryKeyPropertyApiName: "agentId",
-  titlePropertyApiName: "agentId",
+  description: "An autonomous or human agent responsible for matching ride requests to routes and sessions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    agentId: str(),
+    entityId: str(),
     agentName: str(),
+    agentType: str(),
     capacity: int(),
-    lastActiveAt: ts(),
-    isOnline: bool(),
-    regionCode: str(),
-    routeId: str(),
-    sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSocialPost = defineObject({
-  apiName: "SocialPost",
-  displayName: "Social Post",
-  pluralDisplayName: "Social Posts",
-  description: "A user-generated social media post managed through a state machine, covering draft, review, and published states.",
-  primaryKeyPropertyApiName: "postId",
-  titlePropertyApiName: "postId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    postId: str(),
-    content: str(),
-    state: str(),
-    publishedAt: ts(),
-    likeCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    currentLoad: int(),
+    lastHeartbeat: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,28 +209,57 @@ export const objRideSession = defineObject({
   apiName: "RideSession",
   displayName: "Ride Session",
   pluralDisplayName: "Ride Sessions",
-  description: "An active ride session linking a passenger to a specific pooled route and dispatch agent.",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+  description: "An active ride session linking a passenger to a vehicle and route.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
-    startedAt: ts(),
-    endedAt: ts(),
+    entityId: str(),
+    sessionStart: ts(),
+    sessionEnd: ts(),
     fareAmount: dbl(),
     isCompleted: bool(),
-    distanceTravelledKm: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkRequestAssignedToRoute = defineLink({
-  apiName: "requestAssignedToRoute",
+export const objSocialPost = defineObject({
+  apiName: "SocialPost",
+  displayName: "Social Post",
+  pluralDisplayName: "Social Posts",
+  description: "A social-media publication generated from ride-session events or route milestones.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    postContent: str(),
+    platform: str(),
+    publishedAt: ts(),
+    isPublished: bool(),
+    engagementScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkRideRequestAssignedToRoute = defineLink({
+  apiName: "rideRequestAssignedToRoute",
   one: {
     object: objRideRequest,
     metadata: {
@@ -218,118 +272,164 @@ export const linkRequestAssignedToRoute = defineLink({
   toMany: {
     object: objPooledRoute,
     metadata: {
-      apiName: "route",
-      displayName: "route",
-      pluralDisplayName: "route",
+      apiName: "assignedRoute",
+      displayName: "assignedRoute",
+      pluralDisplayName: "assignedRoute",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "requestId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteManagedByAgent = defineLink({
-  apiName: "routeManagedByAgent",
+export const linkPooledRouteOperatedByAgent = defineLink({
+  apiName: "pooledRouteOperatedByAgent",
   one: {
     object: objPooledRoute,
     metadata: {
-      apiName: "managedRoutes",
-      displayName: "managedRoutes",
-      pluralDisplayName: "managedRoutes",
+      apiName: "operatedRoutes",
+      displayName: "operatedRoutes",
+      pluralDisplayName: "operatedRoutes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDispatchAgent,
     metadata: {
-      apiName: "agent",
-      displayName: "agent",
-      pluralDisplayName: "agent",
+      apiName: "operatingAgent",
+      displayName: "operatingAgent",
+      pluralDisplayName: "operatingAgent",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "routeId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionBelongsToRoute = defineLink({
-  apiName: "sessionBelongsToRoute",
+export const linkRideSessionBelongsToRoute = defineLink({
+  apiName: "rideSessionBelongsToRoute",
   one: {
     object: objRideSession,
     metadata: {
-      apiName: "routeSessions",
-      displayName: "routeSessions",
-      pluralDisplayName: "routeSessions",
+      apiName: "sessionRecords",
+      displayName: "sessionRecords",
+      pluralDisplayName: "sessionRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPooledRoute,
     metadata: {
-      apiName: "routeRef3",
-      displayName: "routeRef3",
-      pluralDisplayName: "routeRef3",
+      apiName: "parentRoute",
+      displayName: "parentRoute",
+      pluralDisplayName: "parentRoute",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPostReferencesRide = defineLink({
-  apiName: "postReferencesRide",
+export const linkRideSessionGeneratedPost = defineLink({
+  apiName: "rideSessionGeneratedPost",
   one: {
+    object: objRideSession,
+    metadata: {
+      apiName: "generatedPosts",
+      displayName: "generatedPosts",
+      pluralDisplayName: "generatedPosts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objSocialPost,
     metadata: {
-      apiName: "referencingPosts",
-      displayName: "referencingPosts",
-      pluralDisplayName: "referencingPosts",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDispatchAgentMonitorsRequest = defineLink({
+  apiName: "dispatchAgentMonitorsRequest",
+  one: {
+    object: objDispatchAgent,
+    metadata: {
+      apiName: "monitoredRequests",
+      displayName: "monitoredRequests",
+      pluralDisplayName: "monitoredRequests",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRideRequest,
     metadata: {
-      apiName: "rideRequest",
-      displayName: "rideRequest",
-      pluralDisplayName: "rideRequest",
+      apiName: "monitoredBy",
+      displayName: "monitoredBy",
+      pluralDisplayName: "monitoredBy",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "postId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionDispatchedByAgent = defineLink({
-  apiName: "sessionDispatchedByAgent",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiAinoriRideDispatchToRepositoryAnchor",
   one: {
-    object: objRideSession,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "dispatchedSessions",
-      displayName: "dispatchedSessions",
-      pluralDisplayName: "dispatchedSessions",
+      apiName: "itonamiAinoriRideDispatchGovernedRecords",
+      displayName: "itonamiAinoriRideDispatchGovernedRecords",
+      pluralDisplayName: "itonamiAinoriRideDispatchGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDispatchAgent,
+    object: objRideRequest,
     metadata: {
-      apiName: "agentRef5",
-      displayName: "agentRef5",
-      pluralDisplayName: "agentRef5",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiAinoriRideDispatchToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiAinoriRideDispatchDomainItems",
+      displayName: "itonamiAinoriRideDispatchDomainItems",
+      pluralDisplayName: "itonamiAinoriRideDispatchDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRideRequest,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreateRideRequest = defineCreateObjectAction({
   objectType: objRideRequest,
   apiName: "create-ride-request",
   displayName: "Create Ride Request",
-  description: "Creates a new ride request with origin and destination coordinates, setting initial status to pending.",
+  description: "Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control.",
   status: "active",
   parameterConfiguration: {
-    requestId: reqStr(),
-    originLat: reqDbl(),
-    originLng: reqDbl(),
-    destinationLat: reqDbl(),
+    entityId: reqStr(),
+    originLocation: reqStr(),
+    destinationLocation: reqStr(),
+    requestedPickupTime: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -342,13 +442,13 @@ export const actionFormPooledRoute = defineCreateObjectAction({
   objectType: objPooledRoute,
   apiName: "form-pooled-route",
   displayName: "Form Pooled Route",
-  description: "Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity.",
+  description: "Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
+    entityId: reqStr(),
+    routeName: reqStr(),
     totalDistanceKm: reqDbl(),
-    passengerCapacity: reqInt(),
-    isActive: reqBool(),
+    estimatedDurationMin: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,32 +461,13 @@ export const actionDispatchAgent = defineCreateObjectAction({
   objectType: objDispatchAgent,
   apiName: "dispatch-agent",
   displayName: "Dispatch Agent",
-  description: "Assigns a dispatch agent to manage a set of pooled routes within a geographic region.",
+  description: "Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking.",
   status: "active",
   parameterConfiguration: {
-    agentId: reqStr(),
+    entityId: reqStr(),
     agentName: reqStr(),
+    agentType: reqStr(),
     capacity: reqInt(),
-    lastActiveAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishSocialPost = defineCreateObjectAction({
-  objectType: objSocialPost,
-  apiName: "publish-social-post",
-  displayName: "Publish Social Post",
-  description: "Transitions a social post from approved state to published, recording the publication timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    postId: reqStr(),
-    content: reqStr(),
-    state: reqStr(),
-    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +480,32 @@ export const actionCompleteRideSession = defineCreateObjectAction({
   objectType: objRideSession,
   apiName: "complete-ride-session",
   displayName: "Complete Ride Session",
-  description: "Marks a ride session as completed, recording the end timestamp, fare, and distance travelled.",
+  description: "Marks a ride session as completed, recording the end timestamp and final fare calculation.",
   status: "active",
   parameterConfiguration: {
-    sessionId: reqStr(),
-    startedAt: reqTs(),
-    endedAt: reqTs(),
+    entityId: reqStr(),
+    sessionStart: reqTs(),
+    sessionEnd: reqTs(),
     fareAmount: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishSocialPost = defineCreateObjectAction({
+  objectType: objSocialPost,
+  apiName: "publish-social-post",
+  displayName: "Publish Social Post",
+  description: "Publishes a social post derived from a ride session, setting the published flag and timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    postContent: reqStr(),
+    platform: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

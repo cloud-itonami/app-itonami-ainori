@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchAgent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentId: {
-      displayName: 'AgentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     agentName: {
       displayName: 'AgentName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    agentType: {
+      displayName: 'AgentType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     capacity: {
@@ -35,11 +41,23 @@ export namespace dispatchAgent {
       nullable: false;
       type: 'timestamp';
     };
+    currentLoad: {
+      displayName: 'CurrentLoad';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,32 +71,20 @@ export namespace dispatchAgent {
       nullable: false;
       type: 'string';
     };
-    isOnline: {
-      displayName: 'IsOnline';
+    lastHeartbeat: {
+      displayName: 'LastHeartbeat';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    lastActiveAt: {
-      displayName: 'LastActiveAt';
-      multiplicity: false;
-      nullable: false;
       type: 'timestamp';
     };
-    regionCode: {
-      displayName: 'RegionCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    routeId: {
-      displayName: 'RouteId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,32 +104,34 @@ export namespace dispatchAgent {
   };
 
   /**
-   * Assigns a dispatch agent to manage a set of pooled routes within a geographic region.
+   * Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking.
    */
   export interface Params {
-    readonly agentId: ActionParam.PrimitiveType<'string'>;
-
     readonly agentName: ActionParam.PrimitiveType<'string'>;
+
+    readonly agentType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly capacity: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly currentLoad?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnline?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastActiveAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regionCode?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly routeId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace dispatchAgent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a dispatch agent to manage a set of pooled routes within a geographic region.
+     * Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchAgent.Params,
@@ -148,31 +156,32 @@ export namespace dispatchAgent {
 }
 
 /**
- * Assigns a dispatch agent to manage a set of pooled routes within a geographic region.
+ * Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} agentId
  * @param {ActionParam.PrimitiveType<"string">} agentName
+ * @param {ActionParam.PrimitiveType<"string">} agentType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} capacity
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [currentLoad]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastActiveAt
- * @param {ActionParam.PrimitiveType<"string">} [regionCode]
- * @param {ActionParam.PrimitiveType<"string">} [routeId]
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchAgent extends ActionDefinition<dispatchAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchAgent';
-    description: 'Assigns a dispatch agent to manage a set of pooled routes within a geographic region.';
+    description: 'Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking.';
     displayName: 'Dispatch Agent';
     modifiedEntities: {
       DispatchAgent: {

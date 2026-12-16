@@ -2,107 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.ainoriridesocial.ontology
+(ontology cloud.itonami.itonamiainoriridedispatch.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ainori")
-  (:iri-base "https://itonami.cloud/ns/ainori-ride-social#")
+  (:iri-base "https://itonami.cloud/ns/itonami-ainori-ride-dispatch#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :ainori-ride-social/RideRequest
+  (class :itonami-ainori-ride-dispatch/RideRequest
     (:extends [:kotoba/Resource])
-    (:implements [:ainori-ride-social/DomainGovernedArtifact])
-    (:primary-key :ainori-ride-social/requestId)
-    (:required [:ainori-ride-social/requestId :ainori-ride-social/originLat :ainori-ride-social/originLng :ainori-ride-social/destinationLat :ainori-ride-social/destinationLng :ainori-ride-social/requestedAt :ainori-ride-social/status :ainori-ride-social/postId])
-    (:invariant "A ride request must transition through pending before reaching matched; completed and cancelled are terminal states.")
-    (:meaning "State machine governing the lifecycle of a ride request from pending through matched to completed or cancelled."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-ainori-ride-dispatch/entityId)
+    (:required [:itonami-ainori-ride-dispatch/entityId :itonami-ainori-ride-dispatch/originLocation :itonami-ainori-ride-dispatch/destinationLocation :itonami-ainori-ride-dispatch/requestedPickupTime :itonami-ainori-ride-dispatch/passengerCount :itonami-ainori-ride-dispatch/status])
+    (:invariant "A RideRequest must have a valid validationDigest before transitioning from PENDING to POOLED state.")
+    (:meaning "State machine governing the lifecycle of a ride request from creation through pooling to session assignment."))
 
-  (class :ainori-ride-social/PooledRoute
+  (class :itonami-ainori-ride-dispatch/PooledRoute
     (:extends [:kotoba/Resource])
-    (:implements [:ainori-ride-social/DomainGovernedArtifact])
-    (:primary-key :ainori-ride-social/routeId)
-    (:required [:ainori-ride-social/routeId :ainori-ride-social/totalDistanceKm :ainori-ride-social/passengerCapacity :ainori-ride-social/isActive :ainori-ride-social/estimatedDurationMin :ainori-ride-social/requestId :ainori-ride-social/sessionId])
-    (:invariant "A social post cannot be published without first passing through the approved state.")
-    (:meaning "State machine managing the social post lifecycle from draft through review to published or archived."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-ainori-ride-dispatch/entityId)
+    (:required [:itonami-ainori-ride-dispatch/entityId :itonami-ainori-ride-dispatch/routeName :itonami-ainori-ride-dispatch/totalDistanceKm :itonami-ainori-ride-dispatch/estimatedDurationMin :itonami-ainori-ride-dispatch/formationTimestamp :itonami-ainori-ride-dispatch/isActive])
+    (:invariant "A PooledRoute must contain at least two RideRequests and totalDistanceKm must be positive.")
+    (:meaning "Method contract for aggregating compatible ride requests into an optimised pooled route."))
 
-  (class :ainori-ride-social/DispatchAgent
+  (class :itonami-ainori-ride-dispatch/DispatchAgent
     (:extends [:kotoba/Resource])
-    (:implements [:ainori-ride-social/DomainGovernedArtifact])
-    (:primary-key :ainori-ride-social/agentId)
-    (:required [:ainori-ride-social/agentId :ainori-ride-social/agentName :ainori-ride-social/capacity :ainori-ride-social/lastActiveAt :ainori-ride-social/isOnline :ainori-ride-social/regionCode :ainori-ride-social/routeId :ainori-ride-social/sessionId])
-    (:invariant "The number of assigned requests on a pooled route must never exceed its passengerCapacity.")
-    (:meaning "Enforces capacity constraints on pooled routes to prevent overbooking."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-ainori-ride-dispatch/entityId)
+    (:required [:itonami-ainori-ride-dispatch/entityId :itonami-ainori-ride-dispatch/agentName :itonami-ainori-ride-dispatch/agentType :itonami-ainori-ride-dispatch/capacity :itonami-ainori-ride-dispatch/currentLoad :itonami-ainori-ride-dispatch/lastHeartbeat])
+    (:invariant "An agent's currentLoad must never exceed its capacity; assignment is rejected if load is at capacity.")
+    (:meaning "Method contract for assigning and balancing dispatch agents across active pooled routes."))
 
-  (class :ainori-ride-social/SocialPost
+  (class :itonami-ainori-ride-dispatch/RideSession
     (:extends [:kotoba/Resource])
-    (:implements [:ainori-ride-social/DomainGovernedArtifact])
-    (:primary-key :ainori-ride-social/postId)
-    (:required [:ainori-ride-social/postId :ainori-ride-social/content :ainori-ride-social/state :ainori-ride-social/publishedAt :ainori-ride-social/likeCount])
-    (:invariant "A dispatch agent's regionCode must match the region of every pooled route it manages.")
-    (:meaning "Ensures a dispatch agent is only assigned to routes within its designated region."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-ainori-ride-dispatch/entityId)
+    (:required [:itonami-ainori-ride-dispatch/entityId :itonami-ainori-ride-dispatch/sessionStart :itonami-ainori-ride-dispatch/sessionEnd :itonami-ainori-ride-dispatch/fareAmount :itonami-ainori-ride-dispatch/isCompleted])
+    (:invariant "A SocialPost can only be published when its source RideSession has isCompleted set to true.")
+    (:meaning "State machine controlling whether a ride session event may be published as a social post."))
 
-  (class :ainori-ride-social/RideSession
+  (class :itonami-ainori-ride-dispatch/SocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:ainori-ride-social/DomainGovernedArtifact])
-    (:primary-key :ainori-ride-social/sessionId)
-    (:required [:ainori-ride-social/sessionId :ainori-ride-social/startedAt :ainori-ride-social/endedAt :ainori-ride-social/fareAmount :ainori-ride-social/isCompleted :ainori-ride-social/distanceTravelledKm])
-    (:invariant "A ride session's endedAt must be null or strictly after its startedAt; isCompleted must be true only when endedAt is set.")
-    (:meaning "Guarantees temporal integrity of ride sessions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-ainori-ride-dispatch/entityId)
+    (:required [:itonami-ainori-ride-dispatch/entityId :itonami-ainori-ride-dispatch/postContent :itonami-ainori-ride-dispatch/platform :itonami-ainori-ride-dispatch/publishedAt :itonami-ainori-ride-dispatch/isPublished :itonami-ainori-ride-dispatch/engagementScore])
+    (:invariant "Any artifact with egressPermitted set to false must block outbound data transmission.")
+    (:meaning "Cross-cutting concern enforcing Green-Cross ADR-2608130100 egress posture across all governed artifacts."))
 
-  (relation :ainori-ride-social/requestAssignedToRoute
-    (:from :ainori-ride-social/RideRequest)
-    (:to :ainori-ride-social/PooledRoute)
-    (:foreign-key :ainori-ride-social/requestId))
+  (relation :itonami-ainori-ride-dispatch/rideRequestAssignedToRoute
+    (:from :itonami-ainori-ride-dispatch/RideRequest)
+    (:to :itonami-ainori-ride-dispatch/PooledRoute)
+    (:foreign-key :itonami-ainori-ride-dispatch/entityId))
 
-  (relation :ainori-ride-social/routeManagedByAgent
-    (:from :ainori-ride-social/PooledRoute)
-    (:to :ainori-ride-social/DispatchAgent)
-    (:foreign-key :ainori-ride-social/routeId))
+  (relation :itonami-ainori-ride-dispatch/pooledRouteOperatedByAgent
+    (:from :itonami-ainori-ride-dispatch/PooledRoute)
+    (:to :itonami-ainori-ride-dispatch/DispatchAgent)
+    (:foreign-key :itonami-ainori-ride-dispatch/entityId))
 
-  (relation :ainori-ride-social/sessionBelongsToRoute
-    (:from :ainori-ride-social/RideSession)
-    (:to :ainori-ride-social/PooledRoute)
-    (:foreign-key :ainori-ride-social/sessionId))
+  (relation :itonami-ainori-ride-dispatch/rideSessionBelongsToRoute
+    (:from :itonami-ainori-ride-dispatch/RideSession)
+    (:to :itonami-ainori-ride-dispatch/PooledRoute)
+    (:foreign-key :itonami-ainori-ride-dispatch/entityId))
 
-  (relation :ainori-ride-social/postReferencesRide
-    (:from :ainori-ride-social/SocialPost)
-    (:to :ainori-ride-social/RideRequest)
-    (:foreign-key :ainori-ride-social/postId))
+  (relation :itonami-ainori-ride-dispatch/rideSessionGeneratedPost
+    (:from :itonami-ainori-ride-dispatch/RideSession)
+    (:to :itonami-ainori-ride-dispatch/SocialPost)
+    (:foreign-key :itonami-ainori-ride-dispatch/entityId))
 
-  (relation :ainori-ride-social/sessionDispatchedByAgent
-    (:from :ainori-ride-social/RideSession)
-    (:to :ainori-ride-social/DispatchAgent)
-    (:foreign-key :ainori-ride-social/sessionId))
+  (relation :itonami-ainori-ride-dispatch/dispatchAgentMonitorsRequest
+    (:from :itonami-ainori-ride-dispatch/DispatchAgent)
+    (:to :itonami-ainori-ride-dispatch/RideRequest)
+    (:foreign-key :itonami-ainori-ride-dispatch/entityId))
 
-  (action :ainori-ride-social/create-ride-request
-    (:target :ainori-ride-social/RideRequest)
+  (cross-relation :itonami-ainori-ride-dispatch/itonamiAinoriRideDispatchToRepositoryAnchor
+    (:from :itonami-ainori-ride-dispatch/RideRequest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-ainori-ride-dispatch/repositoryAnchorId))
+
+  (cross-relation :itonami-ainori-ride-dispatch/itonamiAinoriRideDispatchToCanonicalParent
+    (:from :itonami-ainori-ride-dispatch/RideRequest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-ainori-ride-dispatch/canonicalTargetId))
+
+  (action :itonami-ainori-ride-dispatch/create-ride-request
+    (:target :itonami-ainori-ride-dispatch/RideRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new ride request with origin and destination coordinates, setting initial status to pending."))
+    (:meaning "Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control."))
 
-  (action :ainori-ride-social/form-pooled-route
-    (:target :ainori-ride-social/PooledRoute)
+  (action :itonami-ainori-ride-dispatch/form-pooled-route
+    (:target :itonami-ainori-ride-dispatch/PooledRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity."))
+    (:meaning "Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration."))
 
-  (action :ainori-ride-social/dispatch-agent
-    (:target :ainori-ride-social/DispatchAgent)
+  (action :itonami-ainori-ride-dispatch/dispatch-agent
+    (:target :itonami-ainori-ride-dispatch/DispatchAgent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assigns a dispatch agent to manage a set of pooled routes within a geographic region."))
+    (:meaning "Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking."))
 
-  (action :ainori-ride-social/publish-social-post
-    (:target :ainori-ride-social/SocialPost)
+  (action :itonami-ainori-ride-dispatch/complete-ride-session
+    (:target :itonami-ainori-ride-dispatch/RideSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a social post from approved state to published, recording the publication timestamp."))
+    (:meaning "Marks a ride session as completed, recording the end timestamp and final fare calculation."))
 
-  (action :ainori-ride-social/complete-ride-session
-    (:target :ainori-ride-social/RideSession)
+  (action :itonami-ainori-ride-dispatch/publish-social-post
+    (:target :itonami-ainori-ride-dispatch/SocialPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a ride session as completed, recording the end timestamp, fare, and distance travelled."))
+    (:meaning "Publishes a social post derived from a ride session, setting the published flag and timestamp."))
 
 )

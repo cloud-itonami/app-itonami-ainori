@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RideRequest } from './RideRequest.js';
+import type { RideSession } from './RideSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,33 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
-    | 'content'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'engagementScore'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'likeCount'
-    | 'postId'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'platform'
+    | 'postContent'
     | 'publishedAt'
-    | 'state'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencingPosts: RideRequest.ObjectSet;
+    readonly sourceSession: $SingleLinkAccessor<RideSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Content'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly content: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +59,18 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
+     *   display name: 'EngagementScore'
+     */
+    readonly engagementScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,15 +83,27 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'LikeCount'
+     *   display name: 'IsPublished'
      */
-    readonly likeCount: $PropType['integer'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly postId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Platform'
+     */
+    readonly platform: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostContent'
+     */
+    readonly postContent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +113,9 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'State'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly state: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface SocialPost extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialPost';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialPost.ObjectSet;
     props: SocialPost.Props;
     linksType: SocialPost.Links;
     strictProps: SocialPost.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'A user-generated social media post managed through a state machine, covering draft, review, and published states.';
+    description: 'A social-media publication generated from ride-session events or route milestones.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -139,24 +167,24 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingPosts: $ObjectMetadata.Link<RideRequest, true>;
+      sourceSession: $ObjectMetadata.Link<RideSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Content'
+       *   display name: 'CanonicalTargetId'
        */
-      content: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +200,18 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EngagementScore'
+       */
+      engagementScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,15 +224,27 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LikeCount'
+       *   display name: 'IsPublished'
        */
-      likeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'OntologyVerificationState'
        */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Platform'
+       */
+      platform: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostContent'
+       */
+      postContent: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +254,9 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'State'
+       *   display name: 'RepositoryAnchorId'
        */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialPost';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const SocialPost = {
   type: 'object',
   apiName: 'SocialPost',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialPost',

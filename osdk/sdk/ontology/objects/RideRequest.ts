@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PooledRoute } from './PooledRoute.js';
-import type { SocialPost } from './SocialPost.js';
+import type { DispatchAgent } from './DispatchAgent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +20,36 @@ import type {
 
 export namespace RideRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationLat'
-    | 'destinationLng'
+    | 'destinationLocation'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originLat'
-    | 'originLng'
-    | 'postId'
-    | 'requestedAt'
-    | 'requestId'
+    | 'ontologyVerificationState'
+    | 'originLocation'
+    | 'passengerCount'
+    | 'repositoryAnchorId'
+    | 'requestedPickupTime'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assignedRequests: PooledRoute.ObjectSet;
-    readonly rideRequest: $SingleLinkAccessor<SocialPost>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly monitoredBy: $SingleLinkAccessor<DispatchAgent>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +59,21 @@ export namespace RideRequest {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationLat'
+     *   display name: 'DestinationLocation'
      */
-    readonly destinationLat: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DestinationLng'
-     */
-    readonly destinationLng: $PropType['double'] | undefined;
+    readonly destinationLocation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,33 +89,33 @@ export namespace RideRequest {
     /**
      *   property status: active
      *
-     *   display name: 'OriginLat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originLat: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginLng'
+     *   display name: 'OriginLocation'
      */
-    readonly originLng: $PropType['double'] | undefined;
+    readonly originLocation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'PassengerCount'
      */
-    readonly postId: $PropType['string'] | undefined;
+    readonly passengerCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RequestedPickupTime'
      */
-    readonly requestId: $PropType['string'];
+    readonly requestedPickupTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +155,16 @@ export interface RideRequest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RideRequest';
-  primaryKeyApiName: 'requestId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RideRequest.ObjectSet;
     props: RideRequest.Props;
     linksType: RideRequest.Links;
     strictProps: RideRequest.StrictProps;
-    requiredProps: 'requestId';
+    requiredProps: 'entityId';
     apiName: 'RideRequest';
-    description: 'A user-initiated request for a ride, tracked through its lifecycle from creation to fulfilment.';
+    description: 'A passenger-initiated request for a ride, tracking origin, destination, and scheduling parameters.';
     displayName: 'Ride Request';
     icon: {
       type: 'blueprint';
@@ -162,19 +173,27 @@ export interface RideRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assignedRequests: $ObjectMetadata.Link<PooledRoute, true>;
-      rideRequest: $ObjectMetadata.Link<SocialPost, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      monitoredBy: $ObjectMetadata.Link<DispatchAgent, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +203,21 @@ export interface RideRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationLat'
+       *   display name: 'DestinationLocation'
        */
-      destinationLat: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationLng'
-       */
-      destinationLng: $PropertyDef<'double', 'nullable', 'single'>;
+      destinationLocation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,33 +233,33 @@ export interface RideRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginLat'
+       *   display name: 'OntologyVerificationState'
        */
-      originLat: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginLng'
+       *   display name: 'OriginLocation'
        */
-      originLng: $PropertyDef<'double', 'nullable', 'single'>;
+      originLocation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'PassengerCount'
        */
-      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      passengerCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RequestedPickupTime'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      requestedPickupTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +281,7 @@ export interface RideRequest extends $ObjectTypeDefinition {
     };
     rid: 'ri.RideRequest';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +291,7 @@ export const RideRequest = {
   type: 'object',
   apiName: 'RideRequest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RideRequest',

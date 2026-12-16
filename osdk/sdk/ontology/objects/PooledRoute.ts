@@ -19,27 +19,35 @@ import type {
 
 export namespace PooledRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'estimatedDurationMin'
     | 'executionMode'
+    | 'formationTimestamp'
     | 'governanceStatus'
     | 'isActive'
-    | 'passengerCapacity'
-    | 'requestId'
-    | 'routeId'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeName'
     | 'totalDistanceKm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedRoutes: DispatchAgent.ObjectSet;
-    readonly route: $SingleLinkAccessor<RideRequest>;
-    readonly routeRef3: $SingleLinkAccessor<RideSession>;
+    readonly assignedRoute: $SingleLinkAccessor<RideRequest>;
+    readonly operatedRoutes: DispatchAgent.ObjectSet;
+    readonly parentRoute: $SingleLinkAccessor<RideSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +63,12 @@ export namespace PooledRoute {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EstimatedDurationMin'
      */
     readonly estimatedDurationMin: $PropType['integer'] | undefined;
@@ -64,6 +78,12 @@ export namespace PooledRoute {
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FormationTimestamp'
+     */
+    readonly formationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,27 +99,21 @@ export namespace PooledRoute {
     /**
      *   property status: active
      *
-     *   display name: 'PassengerCapacity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passengerCapacity: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RouteName'
      */
-    readonly routeId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly routeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +153,16 @@ export interface PooledRoute extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PooledRoute';
-  primaryKeyApiName: 'routeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PooledRoute.ObjectSet;
     props: PooledRoute.Props;
     linksType: PooledRoute.Links;
     strictProps: PooledRoute.StrictProps;
-    requiredProps: 'routeId';
+    requiredProps: 'entityId';
     apiName: 'PooledRoute';
-    description: 'A shared route that aggregates multiple ride requests into a single optimised path.';
+    description: 'A route formed by pooling multiple ride requests along a shared path.';
     displayName: 'Pooled Route';
     icon: {
       type: 'blueprint';
@@ -157,20 +171,26 @@ export interface PooledRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedRoutes: $ObjectMetadata.Link<DispatchAgent, true>;
-      route: $ObjectMetadata.Link<RideRequest, false>;
-      routeRef3: $ObjectMetadata.Link<RideSession, false>;
+      assignedRoute: $ObjectMetadata.Link<RideRequest, false>;
+      operatedRoutes: $ObjectMetadata.Link<DispatchAgent, true>;
+      parentRoute: $ObjectMetadata.Link<RideSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +206,12 @@ export interface PooledRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EstimatedDurationMin'
        */
       estimatedDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -195,6 +221,12 @@ export interface PooledRoute extends $ObjectTypeDefinition {
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FormationTimestamp'
+       */
+      formationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +242,21 @@ export interface PooledRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassengerCapacity'
+       *   display name: 'OntologyVerificationState'
        */
-      passengerCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RouteName'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      routeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +278,7 @@ export interface PooledRoute extends $ObjectTypeDefinition {
     };
     rid: 'ri.PooledRoute';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +288,7 @@ export const PooledRoute = {
   type: 'object',
   apiName: 'PooledRoute',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PooledRoute',
