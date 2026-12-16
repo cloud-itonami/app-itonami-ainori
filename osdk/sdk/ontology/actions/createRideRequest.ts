@@ -11,29 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createRideRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    destinationLat: {
-      displayName: 'DestinationLat';
+    destinationLocation: {
+      displayName: 'DestinationLocation';
       multiplicity: false;
       nullable: false;
-      type: 'double';
-    };
-    destinationLng: {
-      displayName: 'DestinationLng';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,35 +53,35 @@ export namespace createRideRequest {
       nullable: false;
       type: 'string';
     };
-    originLat: {
-      displayName: 'OriginLat';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    originLng: {
-      displayName: 'OriginLng';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    postId: {
-      displayName: 'PostId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requestedAt: {
-      displayName: 'RequestedAt';
+    originLocation: {
+      displayName: 'OriginLocation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    passengerCount: {
+      displayName: 'PassengerCount';
       multiplicity: false;
       nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedPickupTime: {
+      displayName: 'RequestedPickupTime';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
-    };
-    requestId: {
-      displayName: 'RequestId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     status: {
       displayName: 'Status';
@@ -98,30 +104,32 @@ export namespace createRideRequest {
   };
 
   /**
-   * Creates a new ride request with origin and destination coordinates, setting initial status to pending.
+   * Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly destinationLat: ActionParam.PrimitiveType<'double'>;
-
-    readonly destinationLng?: ActionParam.PrimitiveType<'double'> | null;
+    readonly destinationLocation: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originLat: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly originLng: ActionParam.PrimitiveType<'double'>;
+    readonly originLocation: ActionParam.PrimitiveType<'string'>;
 
-    readonly postId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly passengerCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly requestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestId: ActionParam.PrimitiveType<'string'>;
+    readonly requestedPickupTime: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -133,7 +141,7 @@ export namespace createRideRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new ride request with origin and destination coordinates, setting initial status to pending.
+     * Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createRideRequest.Params,
@@ -148,23 +156,24 @@ export namespace createRideRequest {
 }
 
 /**
- * Creates a new ride request with origin and destination coordinates, setting initial status to pending.
+ * Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} destinationLat
- * @param {ActionParam.PrimitiveType<"double">} [destinationLng]
+ * @param {ActionParam.PrimitiveType<"string">} destinationLocation
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} originLat
- * @param {ActionParam.PrimitiveType<"double">} originLng
- * @param {ActionParam.PrimitiveType<"string">} [postId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [requestedAt]
- * @param {ActionParam.PrimitiveType<"string">} requestId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originLocation
+ * @param {ActionParam.PrimitiveType<"integer">} [passengerCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} requestedPickupTime
  * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +181,7 @@ export namespace createRideRequest {
 export interface createRideRequest extends ActionDefinition<createRideRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createRideRequest';
-    description: 'Creates a new ride request with origin and destination coordinates, setting initial status to pending.';
+    description: 'Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control.';
     displayName: 'Create Ride Request';
     modifiedEntities: {
       RideRequest: {

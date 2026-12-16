@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeRideSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    distanceTravelledKm: {
-      displayName: 'DistanceTravelledKm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,11 +29,11 @@ export namespace completeRideSession {
       nullable: false;
       type: 'boolean';
     };
-    endedAt: {
-      displayName: 'EndedAt';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,14 +59,26 @@ export namespace completeRideSession {
       nullable: true;
       type: 'boolean';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionEnd: {
+      displayName: 'SessionEnd';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    sessionStart: {
+      displayName: 'SessionStart';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -86,16 +98,16 @@ export namespace completeRideSession {
   };
 
   /**
-   * Marks a ride session as completed, recording the end timestamp, fare, and distance travelled.
+   * Marks a ride session as completed, recording the end timestamp and final fare calculation.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly distanceTravelledKm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +117,13 @@ export namespace completeRideSession {
 
     readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionEnd: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly sessionStart: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace completeRideSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a ride session as completed, recording the end timestamp, fare, and distance travelled.
+     * Marks a ride session as completed, recording the end timestamp and final fare calculation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeRideSession.Params,
@@ -132,29 +148,31 @@ export namespace completeRideSession {
 }
 
 /**
- * Marks a ride session as completed, recording the end timestamp, fare, and distance travelled.
+ * Marks a ride session as completed, recording the end timestamp and final fare calculation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [distanceTravelledKm]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} endedAt
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} fareAmount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionEnd
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionStart
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeRideSession extends ActionDefinition<completeRideSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeRideSession';
-    description: 'Marks a ride session as completed, recording the end timestamp, fare, and distance travelled.';
+    description: 'Marks a ride session as completed, recording the end timestamp and final fare calculation.';
     displayName: 'Complete Ride Session';
     modifiedEntities: {
       RideSession: {

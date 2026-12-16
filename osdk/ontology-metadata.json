@@ -2,7 +2,7 @@
   "actionTypes": {
     "complete-ride-session": {
       "apiName": "complete-ride-session",
-      "description": "Marks a ride session as completed, recording the end timestamp, fare, and distance travelled.",
+      "description": "Marks a ride session as completed, recording the end timestamp and final fare calculation.",
       "displayName": "Complete Ride Session",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,15 +27,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "distanceTravelledKm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DistanceTravelledKm",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -38,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "endedAt": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EndedAt",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -127,21 +127,39 @@
           "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "startedAt": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionEnd": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "SessionEnd",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SessionStart",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "create-ride-request": {
       "apiName": "create-ride-request",
-      "description": "Creates a new ride request with origin and destination coordinates, setting initial status to pending.",
+      "description": "Creates a new ride request with origin, destination, and pickup time, computing the validation digest for admission control.",
       "displayName": "Create Ride Request",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,22 +214,13 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationLat": {
+        "destinationLocation": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DestinationLat",
+          "displayName": "DestinationLocation",
           "required": true,
-          "typeClasses": []
-        },
-        "destinationLng": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DestinationLng",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -211,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,49 +303,49 @@
             }
           }
         },
-        "originLat": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "OriginLat",
-          "required": true,
-          "typeClasses": []
-        },
-        "originLng": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "OriginLng",
-          "required": true,
-          "typeClasses": []
-        },
-        "postId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "requestId": {
+        "originLocation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequestId",
+          "displayName": "OriginLocation",
           "required": true,
           "typeClasses": []
         },
-        "requestedAt": {
+        "passengerCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PassengerCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestedPickupTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RequestedAt",
-          "required": false,
+          "displayName": "RequestedPickupTime",
+          "required": true,
           "typeClasses": []
         },
         "status": {
@@ -354,7 +381,7 @@
     },
     "dispatch-agent": {
       "apiName": "dispatch-agent",
-      "description": "Assigns a dispatch agent to manage a set of pooled routes within a geographic region.",
+      "description": "Assigns a dispatch agent to a pooled route, updating agent load and heartbeat tracking.",
       "displayName": "Dispatch Agent",
       "operations": [
         {
@@ -363,15 +390,6 @@
         }
       ],
       "parameters": {
-        "agentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AgentId",
-          "required": true,
-          "typeClasses": []
-        },
         "agentName": {
           "dataType": {
             "type": "string"
@@ -379,6 +397,24 @@
           "description": "",
           "displayName": "AgentName",
           "required": true,
+          "typeClasses": []
+        },
+        "agentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AgentType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "capacity": {
@@ -399,12 +435,30 @@
           "required": true,
           "typeClasses": []
         },
+        "currentLoad": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CurrentLoad",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -470,48 +524,30 @@
             }
           }
         },
-        "isOnline": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsOnline",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastActiveAt": {
+        "lastHeartbeat": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastActiveAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "regionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RegionCode",
+          "displayName": "LastHeartbeat",
           "required": false,
           "typeClasses": []
         },
-        "routeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -539,7 +575,7 @@
     },
     "form-pooled-route": {
       "apiName": "form-pooled-route",
-      "description": "Aggregates multiple pending ride requests into a new pooled route with calculated distance and capacity.",
+      "description": "Aggregates compatible ride requests into a pooled route, calculating distance and estimated duration.",
       "displayName": "Form Pooled Route",
       "operations": [
         {
@@ -548,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -566,13 +611,22 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "estimatedDurationMin": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "EstimatedDurationMin",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -601,6 +655,15 @@
               }
             }
           }
+        },
+        "formationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FormationTimestamp",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -643,43 +706,34 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "passengerCapacity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PassengerCapacity",
-          "required": true,
-          "typeClasses": []
-        },
-        "requestId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RequestId",
           "required": false,
           "typeClasses": []
         },
-        "routeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "routeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteName",
+          "required": true,
           "typeClasses": []
         },
         "totalDistanceKm": {
@@ -715,7 +769,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Transitions a social post from approved state to published, recording the publication timestamp.",
+      "description": "Publishes a social post derived from a ride session, setting the published flag and timestamp.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -724,13 +778,13 @@
         }
       ],
       "parameters": {
-        "content": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Content",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -748,6 +802,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "engagementScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EngagementScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -813,21 +885,39 @@
             }
           }
         },
-        "likeCount": {
+        "isPublished": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LikeCount",
+          "displayName": "IsPublished",
           "required": false,
           "typeClasses": []
         },
-        "postId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "platform": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Platform",
+          "required": true,
+          "typeClasses": []
+        },
+        "postContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostContent",
           "required": true,
           "typeClasses": []
         },
@@ -840,13 +930,13 @@
           "required": true,
           "typeClasses": []
         },
-        "state": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -874,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ainori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DispatchAgent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,21 +1075,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "agent",
+          "apiName": "operatingAgent",
           "cardinality": "ONE",
-          "displayName": "agent",
-          "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.PooledRoute.route-managed-by-agent.DispatchAgent",
+          "displayName": "operatingAgent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PooledRoute.pooled-route-operated-by-agent.DispatchAgent",
           "objectTypeApiName": "PooledRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "agentRef5",
-          "cardinality": "ONE",
-          "displayName": "agentRef5",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.RideSession.session-dispatched-by-agent.DispatchAgent",
-          "objectTypeApiName": "RideSession",
+          "apiName": "monitoredRequests",
+          "cardinality": "MANY",
+          "displayName": "monitoredRequests",
+          "linkTypeRid": "ri.DispatchAgent.dispatch-agent-monitors-request.RideRequest",
+          "objectTypeApiName": "RideRequest",
           "status": "ACTIVE"
         }
       ],
@@ -1015,7 +1096,7 @@
         "aliases": [],
         "apiName": "DispatchAgent",
         "datasources": [],
-        "description": "An autonomous agent responsible for matching ride requests to pooled routes and dispatching vehicles.",
+        "description": "An autonomous or human agent responsible for matching ride requests to routes and sessions.",
         "displayName": "Dispatch Agent",
         "icon": {
           "color": "#2D72D2",
@@ -1023,26 +1104,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "agentId",
+        "primaryKey": "entityId",
         "properties": {
-          "agentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AgentId",
-            "rid": "ri.DispatchAgent.agentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "agentName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AgentName",
             "rid": "ri.DispatchAgent.agentName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "agentType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AgentType",
+            "rid": "ri.DispatchAgent.agentType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DispatchAgent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1073,12 +1166,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "currentLoad": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CurrentLoad",
+            "rid": "ri.DispatchAgent.currentLoad",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DispatchAgent.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DispatchAgent.entityId",
             "status": {
               "type": "active"
             },
@@ -1109,60 +1226,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnline": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsOnline",
-            "rid": "ri.DispatchAgent.isOnline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastActiveAt": {
+          "lastHeartbeat": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastActiveAt",
-            "rid": "ri.DispatchAgent.lastActiveAt",
+            "displayName": "LastHeartbeat",
+            "rid": "ri.DispatchAgent.lastHeartbeat",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionCode",
-            "rid": "ri.DispatchAgent.regionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DispatchAgent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.DispatchAgent.routeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.DispatchAgent.sessionId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DispatchAgent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1196,14 +1289,14 @@
         },
         "rid": "ri.DispatchAgent",
         "status": "ACTIVE",
-        "titleProperty": "agentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PooledRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1212,28 +1305,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "route",
+          "apiName": "assignedRoute",
           "cardinality": "ONE",
-          "displayName": "route",
-          "foreignKeyPropertyApiName": "requestId",
-          "linkTypeRid": "ri.RideRequest.request-assigned-to-route.PooledRoute",
+          "displayName": "assignedRoute",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RideRequest.ride-request-assigned-to-route.PooledRoute",
           "objectTypeApiName": "RideRequest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "managedRoutes",
+          "apiName": "operatedRoutes",
           "cardinality": "MANY",
-          "displayName": "managedRoutes",
-          "linkTypeRid": "ri.PooledRoute.route-managed-by-agent.DispatchAgent",
+          "displayName": "operatedRoutes",
+          "linkTypeRid": "ri.PooledRoute.pooled-route-operated-by-agent.DispatchAgent",
           "objectTypeApiName": "DispatchAgent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "routeRef3",
+          "apiName": "parentRoute",
           "cardinality": "ONE",
-          "displayName": "routeRef3",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.RideSession.session-belongs-to-route.PooledRoute",
+          "displayName": "parentRoute",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RideSession.ride-session-belongs-to-route.PooledRoute",
           "objectTypeApiName": "RideSession",
           "status": "ACTIVE"
         }
@@ -1242,7 +1335,7 @@
         "aliases": [],
         "apiName": "PooledRoute",
         "datasources": [],
-        "description": "A shared route that aggregates multiple ride requests into a single optimised path.",
+        "description": "A route formed by pooling multiple ride requests along a shared path.",
         "displayName": "Pooled Route",
         "icon": {
           "color": "#2D72D2",
@@ -1250,8 +1343,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "routeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PooledRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1270,6 +1375,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PooledRoute.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PooledRoute.entityId",
             "status": {
               "type": "active"
             },
@@ -1300,6 +1417,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "formationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FormationTimestamp",
+            "rid": "ri.PooledRoute.formationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1324,48 +1453,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passengerCapacity": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PassengerCapacity",
-            "rid": "ri.PooledRoute.passengerCapacity",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PooledRoute.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequestId",
-            "rid": "ri.PooledRoute.requestId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PooledRoute.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "routeName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.PooledRoute.routeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.PooledRoute.sessionId",
+            "displayName": "RouteName",
+            "rid": "ri.PooledRoute.routeName",
             "status": {
               "type": "active"
             },
@@ -1411,14 +1528,14 @@
         },
         "rid": "ri.PooledRoute",
         "status": "ACTIVE",
-        "titleProperty": "routeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RideRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1430,17 +1547,35 @@
           "apiName": "assignedRequests",
           "cardinality": "MANY",
           "displayName": "assignedRequests",
-          "linkTypeRid": "ri.RideRequest.request-assigned-to-route.PooledRoute",
+          "linkTypeRid": "ri.RideRequest.ride-request-assigned-to-route.PooledRoute",
           "objectTypeApiName": "PooledRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "rideRequest",
+          "apiName": "monitoredBy",
           "cardinality": "ONE",
-          "displayName": "rideRequest",
-          "foreignKeyPropertyApiName": "postId",
-          "linkTypeRid": "ri.SocialPost.post-references-ride.RideRequest",
-          "objectTypeApiName": "SocialPost",
+          "displayName": "monitoredBy",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DispatchAgent.dispatch-agent-monitors-request.RideRequest",
+          "objectTypeApiName": "DispatchAgent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-ainori-ride-dispatch-to-repository-anchor.RideRequest",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-ainori-ride-dispatch-to-canonical-parent.RideRequest",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1448,7 +1583,7 @@
         "aliases": [],
         "apiName": "RideRequest",
         "datasources": [],
-        "description": "A user-initiated request for a ride, tracked through its lifecycle from creation to fulfilment.",
+        "description": "A passenger-initiated request for a ride, tracking origin, destination, and scheduling parameters.",
         "displayName": "Ride Request",
         "icon": {
           "color": "#2D72D2",
@@ -1456,8 +1591,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "requestId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RideRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1470,24 +1617,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationLat": {
+          "destinationLocation": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "DestinationLat",
-            "rid": "ri.RideRequest.destinationLat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "destinationLng": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DestinationLng",
-            "rid": "ri.RideRequest.destinationLng",
+            "displayName": "DestinationLocation",
+            "rid": "ri.RideRequest.destinationLocation",
             "status": {
               "type": "active"
             },
@@ -1500,6 +1635,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.RideRequest.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.RideRequest.entityId",
             "status": {
               "type": "active"
             },
@@ -1530,60 +1677,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originLat": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "OriginLat",
-            "rid": "ri.RideRequest.originLat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "originLng": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "OriginLng",
-            "rid": "ri.RideRequest.originLng",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "postId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.RideRequest.postId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RideRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestId": {
+          "originLocation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequestId",
-            "rid": "ri.RideRequest.requestId",
+            "displayName": "OriginLocation",
+            "rid": "ri.RideRequest.originLocation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedAt": {
+          "passengerCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PassengerCount",
+            "rid": "ri.RideRequest.passengerCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RideRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedPickupTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RequestedAt",
-            "rid": "ri.RideRequest.requestedAt",
+            "displayName": "RequestedPickupTime",
+            "rid": "ri.RideRequest.requestedPickupTime",
             "status": {
               "type": "active"
             },
@@ -1629,14 +1776,14 @@
         },
         "rid": "ri.RideRequest",
         "status": "ACTIVE",
-        "titleProperty": "requestId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RideSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1645,19 +1792,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "routeSessions",
+          "apiName": "sessionRecords",
           "cardinality": "MANY",
-          "displayName": "routeSessions",
-          "linkTypeRid": "ri.RideSession.session-belongs-to-route.PooledRoute",
+          "displayName": "sessionRecords",
+          "linkTypeRid": "ri.RideSession.ride-session-belongs-to-route.PooledRoute",
           "objectTypeApiName": "PooledRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "dispatchedSessions",
+          "apiName": "generatedPosts",
           "cardinality": "MANY",
-          "displayName": "dispatchedSessions",
-          "linkTypeRid": "ri.RideSession.session-dispatched-by-agent.DispatchAgent",
-          "objectTypeApiName": "DispatchAgent",
+          "displayName": "generatedPosts",
+          "linkTypeRid": "ri.RideSession.ride-session-generated-post.SocialPost",
+          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1665,7 +1812,7 @@
         "aliases": [],
         "apiName": "RideSession",
         "datasources": [],
-        "description": "An active ride session linking a passenger to a specific pooled route and dispatch agent.",
+        "description": "An active ride session linking a passenger to a vehicle and route.",
         "displayName": "Ride Session",
         "icon": {
           "color": "#2D72D2",
@@ -1673,26 +1820,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.RideSession.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RideSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "distanceTravelledKm": {
+          "createdAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "DistanceTravelledKm",
-            "rid": "ri.RideSession.distanceTravelledKm",
+            "displayName": "CreatedAt",
+            "rid": "ri.RideSession.createdAt",
             "status": {
               "type": "active"
             },
@@ -1711,12 +1858,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endedAt": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EndedAt",
-            "rid": "ri.RideSession.endedAt",
+            "displayName": "EntityId",
+            "rid": "ri.RideSession.entityId",
             "status": {
               "type": "active"
             },
@@ -1771,24 +1918,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.RideSession.sessionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RideSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RideSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionEnd": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.RideSession.startedAt",
+            "displayName": "SessionEnd",
+            "rid": "ri.RideSession.sessionEnd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SessionStart",
+            "rid": "ri.RideSession.sessionStart",
             "status": {
               "type": "active"
             },
@@ -1822,14 +1993,14 @@
         },
         "rid": "ri.RideSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1838,11 +2009,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencingPosts",
-          "cardinality": "MANY",
-          "displayName": "referencingPosts",
-          "linkTypeRid": "ri.SocialPost.post-references-ride.RideRequest",
-          "objectTypeApiName": "RideRequest",
+          "apiName": "sourceSession",
+          "cardinality": "ONE",
+          "displayName": "sourceSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RideSession.ride-session-generated-post.SocialPost",
+          "objectTypeApiName": "RideSession",
           "status": "ACTIVE"
         }
       ],
@@ -1850,7 +2022,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A user-generated social media post managed through a state machine, covering draft, review, and published states.",
+        "description": "A social-media publication generated from ride-session events or route milestones.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1858,14 +2030,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "postId",
+        "primaryKey": "entityId",
         "properties": {
-          "content": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Content",
-            "rid": "ri.SocialPost.content",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1896,6 +2068,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "engagementScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EngagementScore",
+            "rid": "ri.SocialPost.engagementScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SocialPost.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1920,24 +2116,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "likeCount": {
+          "isPublished": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "LikeCount",
-            "rid": "ri.SocialPost.likeCount",
+            "displayName": "IsPublished",
+            "rid": "ri.SocialPost.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.SocialPost.postId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "platform": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Platform",
+            "rid": "ri.SocialPost.platform",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postContent": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostContent",
+            "rid": "ri.SocialPost.postContent",
             "status": {
               "type": "active"
             },
@@ -1956,12 +2176,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "state": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "State",
-            "rid": "ri.SocialPost.state",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,57 +2215,179 @@
         },
         "rid": "ri.SocialPost",
         "status": "ACTIVE",
-        "titleProperty": "postId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAinoriRideDispatchGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiAinoriRideDispatchGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-ainori-ride-dispatch-to-repository-anchor.RideRequest",
+          "objectTypeApiName": "RideRequest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAinoriRideDispatchDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiAinoriRideDispatchDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-ainori-ride-dispatch-to-canonical-parent.RideRequest",
+          "objectTypeApiName": "RideRequest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAinori",
-    "description": "Ontology for the Ainori ride-matching and social-posting platform, modelling ride requests, pooled routes, agent dispatch, and social publication lifecycle.",
-    "displayName": "Ainori Ride & Social Ontology",
+    "description": "Ontology for ride-request lifecycle, pooled-route formation, dispatch-agent coordination, ride-session tracking, and social-publication governance within the Itonami AINORI mobility platform.",
+    "displayName": "Ainori Ride Dispatch Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ainori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

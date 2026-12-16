@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PooledRoute } from './PooledRoute.js';
-import type { RideSession } from './RideSession.js';
+import type { RideRequest } from './RideRequest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,39 +18,46 @@ import type {
 
 export namespace DispatchAgent {
   export type PropertyKeys =
-    | 'agentId'
     | 'agentName'
+    | 'agentType'
+    | 'canonicalTargetId'
     | 'capacity'
     | 'createdAt'
+    | 'currentLoad'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'lastActiveAt'
-    | 'regionCode'
-    | 'routeId'
-    | 'sessionId'
+    | 'lastHeartbeat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agent: $SingleLinkAccessor<PooledRoute>;
-    readonly agentRef5: $SingleLinkAccessor<RideSession>;
+    readonly monitoredRequests: RideRequest.ObjectSet;
+    readonly operatingAgent: $SingleLinkAccessor<PooledRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentId'
-     */
-    readonly agentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'AgentName'
      */
     readonly agentName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgentType'
+     */
+    readonly agentType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +73,21 @@ export namespace DispatchAgent {
     /**
      *   property status: active
      *
+     *   display name: 'CurrentLoad'
+     */
+    readonly currentLoad: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,33 +103,21 @@ export namespace DispatchAgent {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'LastHeartbeat'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RouteId'
-     */
-    readonly routeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +151,16 @@ export interface DispatchAgent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DispatchAgent';
-  primaryKeyApiName: 'agentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DispatchAgent.ObjectSet;
     props: DispatchAgent.Props;
     linksType: DispatchAgent.Links;
     strictProps: DispatchAgent.StrictProps;
-    requiredProps: 'agentId';
+    requiredProps: 'entityId';
     apiName: 'DispatchAgent';
-    description: 'An autonomous agent responsible for matching ride requests to pooled routes and dispatching vehicles.';
+    description: 'An autonomous or human agent responsible for matching ride requests to routes and sessions.';
     displayName: 'Dispatch Agent';
     icon: {
       type: 'blueprint';
@@ -162,31 +169,37 @@ export interface DispatchAgent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agent: $ObjectMetadata.Link<PooledRoute, false>;
-      agentRef5: $ObjectMetadata.Link<RideSession, false>;
+      monitoredRequests: $ObjectMetadata.Link<RideRequest, true>;
+      operatingAgent: $ObjectMetadata.Link<PooledRoute, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgentId'
-       */
-      agentId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AgentName'
        */
       agentName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgentType'
+       */
+      agentType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +215,21 @@ export interface DispatchAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CurrentLoad'
+       */
+      currentLoad: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +245,21 @@ export interface DispatchAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'LastHeartbeat'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RouteId'
-       */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +275,7 @@ export interface DispatchAgent extends $ObjectTypeDefinition {
     };
     rid: 'ri.DispatchAgent';
     status: 'ACTIVE';
-    titleProperty: 'agentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +285,7 @@ export const DispatchAgent = {
   type: 'object',
   apiName: 'DispatchAgent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DispatchAgent',
